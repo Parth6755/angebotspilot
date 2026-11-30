@@ -1,0 +1,34 @@
+[project]
+name = "angebotspilot"
+version = "0.1.0"
+description = "AI agent that turns inquiries and drawings into checked quotes"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "python-multipart", "pydantic-settings",
+  "sqlalchemy", "psycopg[binary,pool]",
+  "langgraph", "langgraph-checkpoint-sqlite", "langgraph-checkpoint-postgres",
+  "fastmcp", "openai", "pdfplumber", "pypdfium2", "opencv-python-headless",
+  "rapidocr", "onnxruntime", "numpy", "pillow", "reportlab",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "httpx", "ruff"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 150
+
+[tool.uv]
+package = false
+# rapidocr asks for the GUI build of OpenCV; the headless build above replaces it
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"eval/*" = ["E501"]
+"app/main.py" = ["B008"]
