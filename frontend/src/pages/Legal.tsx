@@ -33,7 +33,7 @@ export function Imprint() {
   const { t } = useLang();
   return (
     <Page title={t("Impressum und Nutzung", "Imprint and terms")}>
-      <p>Parth Vaghasiya<br />{"{{Straße und Hausnummer}}"}<br />{"{{PLZ}}"} Nürnberg<br /><a className="text-ink underline underline-offset-4" href="https://parth-vaghasiya.vercel.app">parth-vaghasiya.vercel.app</a></p>
+      <p>Parth Vaghasiya<br />Donnerscheidstraße 11<br />57072 Siegen<br /><a className="text-ink underline underline-offset-4" href="https://parth-vaghasiya.vercel.app">parth-vaghasiya.vercel.app</a></p>
       <p>{t("Nicht kommerzielles Portfolio Projekt. Alle Preise sind Beispielwerte, kein Angebot ist verbindlich. Die Nutzung erfolgt auf eigenes Risiko.", "Non commercial portfolio project. All prices are sample values and no quote is binding. Use at your own risk.")}</p>
     </Page>
   );

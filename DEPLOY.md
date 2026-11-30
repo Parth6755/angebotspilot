@@ -70,6 +70,5 @@ Open `https://YOUR_URL/api/health`. Expected: `"storage":"postgres"`. Then run a
 
 ## Before you share the link
 
-- Fill in the address in `frontend/src/pages/Legal.tsx` (`Imprint`) or remove the placeholders.
 - Old container images count against free storage. Delete old versions in Artifact Registry now and then.
 - The first request after a quiet period takes longer because the service scales to zero.
